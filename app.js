@@ -16,6 +16,19 @@ function formatDue(iso) {
   const [, month, day] = iso.split("-").map(Number);
   return `${MONTHS[month - 1]} ${day}`;
 }
+const themeToggle = document.getElementById("theme-toggle");
+
+themeToggle.addEventListener("click", () => {
+  const currentTheme = document.documentElement.getAttribute("data-theme");
+
+  if (currentTheme === "dark") {
+    document.documentElement.removeAttribute("data-theme");
+    themeToggle.textContent = "🌙 Dark mode";
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+    themeToggle.textContent = "☀️ Light mode";
+  }
+});
 
 function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

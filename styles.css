@@ -13,6 +13,21 @@
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+}
+
+  [data-theme="dark"] {
+  --page: #1e1e1e;
+  --sidebar: #262626;
+  --rule: #3b3b3b;
+  --ink: #f1eee6;
+  --ink-soft: #c2bdb2;
+  --muted: #a19b90;
+  --faint: #777267;
+  --accent: #e0a15e;
+  --todo: #aaa49a;
+  --done: #91b77b;
+  --overdue: #ff7770;
 }
 
 * { box-sizing: border-box; }
@@ -190,17 +205,29 @@ h1 {
 
 .filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 20px;
 }
 
 .filters select {
+  min-width: 140px;
+  max-width: 100%;
   padding: 10px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: 6px;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--page);
+  color: var(--ink);
   font: inherit;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.work-table {
+  min-width: 900px;
 }
 
 .attention-section {
@@ -220,9 +247,9 @@ h1 {
 .attention-card {
   flex: 1;
   padding: 18px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: 8px;
-  background: var(--surface);
+  background: var(--page);
 }
 
 .attention-card span {
@@ -242,4 +269,57 @@ border-left: 3px solid #d99a35;
 .blocked-card {
  
     border-left: 3px solid #dc5555;
+}
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.theme-toggle {
+  padding: 9px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--sidebar);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+
+.theme-toggle:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  body {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 16px 20px;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .main {
+    padding: 24px 16px 40px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .attention-cards {
+    flex-direction: column;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters select {
+    width: 100%;
+  }
 }

@@ -29,11 +29,19 @@
   </aside>
 
   <main class="main">
-    <header class="page-head">
+   <header class="page-head">
+  <div class="header-top">
+    <div>
       <p class="eyebrow">Production</p>
       <h1>All work</h1>
       <p class="subtitle" id="subtitle"></p>
-    </header>
+    </div>
+
+    <button id="theme-toggle" class="theme-toggle">
+      🌙 Dark mode
+    </button>
+  </div>
+</header>
     <section class="attention-section">
   <h2>Needs Attention</h2>
 
@@ -79,7 +87,7 @@
 </select>
 </div>
 
-
+   <div class="table-container">
     <table class="work-table">
       <thead>
         <tr>
@@ -96,6 +104,7 @@
       </thead>
       <tbody id="rows"></tbody>
     </table>
+    </div>
   </main>
 
   <script type="module" src="app.js"></script>
