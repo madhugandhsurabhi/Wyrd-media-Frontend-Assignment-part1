@@ -9,6 +9,7 @@ const STATUS_LABELS = {
   done: "Done",
 };
 
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 function formatDue(iso) {
@@ -23,6 +24,20 @@ function escapeHtml(text) {
 function renderRow(item, today) {
   const done = item.status === "done";
   const overdue = !done && item.due < today;
+//   return `
+//     <tr class="${done ? "is-done" : ""}">
+//       <td class="id">${escapeHtml(item.id)}</td>
+//       <td class="title">${escapeHtml(item.title)}</td>
+//       <td class="client">${escapeHtml(item.client)}</td>
+//       <td class="brand-cell">${escapeHtml(item.brand)}</td>
+//       <td class="type">${escapeHtml(item.type)}</td>
+//       <td><span class="status ${item.status === "todo" ? "todo" : done ? "done" : ""}">${STATUS_LABELS[item.status]}</span></td>
+//       <td><span class="priority ${item.priority}">${escapeHtml(item.priority)}</span></td>
+//       <td class="owners">${item.owners.map(escapeHtml).join(" · ")}</td>
+//       <td class="due ${overdue ? "is-overdue" : ""}">${formatDue(item.due)}</td>
+//     </tr>`;
+
+// }
   return `
     <tr class="${done ? "is-done" : ""}">
       <td class="id">${escapeHtml(item.id)}</td>
@@ -30,23 +45,64 @@ function renderRow(item, today) {
       <td class="client">${escapeHtml(item.client)}</td>
       <td class="brand-cell">${escapeHtml(item.brand)}</td>
       <td class="type">${escapeHtml(item.type)}</td>
-      <td><span class="status ${item.status === "todo" ? "todo" : done ? "done" : ""}">${STATUS_LABELS[item.status]}</span></td>
+      <td><span class="status ${item.status}">${STATUS_LABELS[item.status]}</span></td>
       <td><span class="priority ${item.priority}">${escapeHtml(item.priority)}</span></td>
       <td class="owners">${item.owners.map(escapeHtml).join(" · ")}</td>
       <td class="due ${overdue ? "is-overdue" : ""}">${formatDue(item.due)}</td>
     </tr>`;
+
 }
 
 async function main() {
   const res = await fetch("data/work-items.json");
   const { today, items } = await res.json();
+  const priorityFilter = document.getElementById("priority-filter");
+const dueFilter = document.getElementById("due-filter");
+
+function applyFilters() {
+  const selectedPriority = priorityFilter.value;
+  const selectedDue = dueFilter.value;
+
+  const filteredItems = items.filter((item) => {
+    const priorityMatches =
+      selectedPriority === "all" || item.priority === selectedPriority;
+
+    const dueMatches =
+      selectedDue === "all" ||
+      (selectedDue === "overdue" && item.due < today && item.status !== "done") ||
+      (selectedDue === "today" && item.due === today) ||
+      (selectedDue === "week" && item.due > today && item.due <= getWeekEnd(today)) ||
+      (selectedDue === "upcoming" && item.due > getWeekEnd(today));
+
+    return priorityMatches && dueMatches;
+  });
+
+  document.getElementById("rows").innerHTML =
+    filteredItems.map((item) => renderRow(item, today)).join("");
+}
+
+priorityFilter.addEventListener("change", applyFilters);
+dueFilter.addEventListener("change", applyFilters);
+
+function getWeekEnd(today) {
+  const date = new Date(today + "T00:00:00");
+  const day = date.getDay();
+  const daysUntilSunday = 7 - day;
+
+  date.setDate(date.getDate() + daysUntilSunday);
+
+  return date.toISOString().split("T")[0];
+}
 
   const clients = [...new Set(items.map((i) => i.client))];
   document.getElementById("subtitle").textContent = `${items.length} items across ${clients.length} clients`;
   document.getElementById("client-links").innerHTML = clients
     .map((c) => `<a class="nav-link" href="#">${escapeHtml(c)}</a>`)
     .join("");
-  document.getElementById("rows").innerHTML = items.map((item) => renderRow(item, today)).join("");
+  // document.getElementById("rows").innerHTML = items.map((item) => renderRow(item, today)).join("");
+  applyFilters();
+  console.log(items[0]);
+console.log(items[0].status);
 }
 
 main();

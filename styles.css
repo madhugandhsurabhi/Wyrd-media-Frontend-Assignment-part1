@@ -140,6 +140,32 @@ h1 {
 }
 .status.done { color: var(--done); }
 .status.done::before { border-radius: 50%; transform: none; width: 8px; height: 8px; }
+/* In progress - solid square */
+.status.in_progress::before {
+  width: 7px;
+  height: 7px;
+  transform: none;
+  border-radius: 1px;
+}
+
+/* Client review - hollow circle */
+.status.client_review::before {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transform: none;
+}
+
+/* Blocked - cross */
+.status.blocked::before {
+  width: 10px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  color: red;
+}
 
 .priority { color: var(--ink-soft); }
 .priority.low { color: var(--faint); font-style: italic; font-family: var(--serif); font-size: 14px; }
@@ -161,3 +187,18 @@ h1 {
   text-align: right;
 }
 .due.is-overdue { color: var(--overdue); }
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filters select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
