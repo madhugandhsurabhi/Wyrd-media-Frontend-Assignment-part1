@@ -56,12 +56,27 @@ function renderRow(item, today) {
 async function main() {
   const res = await fetch("data/work-items.json");
   const { today, items } = await res.json();
+  const overdueTasks = items.filter((item) => {
+  return item.due < today && item.status !== "done";
+});
+
+const blockedTasks = items.filter((item) => {
+  return item.status === "blocked";
+});
+document.getElementById("overdue-count").textContent =
+  overdueTasks.length;
+
+document.getElementById("blocked-count").textContent =
+  blockedTasks.length;
   const priorityFilter = document.getElementById("priority-filter");
 const dueFilter = document.getElementById("due-filter");
+ const statusFilter = document.getElementById("status-filter");
 
 function applyFilters() {
   const selectedPriority = priorityFilter.value;
   const selectedDue = dueFilter.value;
+  const selectedStatus = statusFilter.value;
+ 
 
   const filteredItems = items.filter((item) => {
     const priorityMatches =
@@ -73,8 +88,9 @@ function applyFilters() {
       (selectedDue === "today" && item.due === today) ||
       (selectedDue === "week" && item.due > today && item.due <= getWeekEnd(today)) ||
       (selectedDue === "upcoming" && item.due > getWeekEnd(today));
-
-    return priorityMatches && dueMatches;
+     const statusMatches =
+  selectedStatus === "all" || item.status === selectedStatus;
+    return priorityMatches && dueMatches && statusMatches;
   });
 
   document.getElementById("rows").innerHTML =
@@ -83,6 +99,7 @@ function applyFilters() {
 
 priorityFilter.addEventListener("change", applyFilters);
 dueFilter.addEventListener("change", applyFilters);
+statusFilter.addEventListener("change", applyFilters);
 
 function getWeekEnd(today) {
   const date = new Date(today + "T00:00:00");

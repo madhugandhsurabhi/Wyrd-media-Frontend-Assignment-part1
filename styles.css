@@ -202,3 +202,44 @@ h1 {
   color: var(--text);
   font: inherit;
 }
+
+.attention-section {
+  margin: 30px 0;
+}
+
+.attention-section h2 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.attention-cards {
+  display: flex;
+  gap: 16px;
+}
+
+.attention-card {
+  flex: 1;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.attention-card span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.attention-card h3 {
+  font-size: 28px;
+  margin: 10px 0 0;
+}
+
+.overdue-card {
+border-left: 3px solid #d99a35;
+}
+
+.blocked-card {
+ 
+    border-left: 3px solid #dc5555;
+}

@@ -34,6 +34,21 @@
       <h1>All work</h1>
       <p class="subtitle" id="subtitle"></p>
     </header>
+    <section class="attention-section">
+  <h2>Needs Attention</h2>
+
+  <div class="attention-cards">
+    <div class="attention-card overdue-card">
+      <span>Overdue Tasks</span>
+      <h3 id="overdue-count">0</h3>
+    </div>
+
+    <div class="attention-card blocked-card">
+      <span>Blocked Tasks</span>
+      <h3 id="blocked-count">0</h3>
+    </div>
+  </div>
+</section>
 
     <div class="filters">
   <select id="priority-filter">
@@ -51,7 +66,16 @@
     <option value="week">Due this week</option>
     <option value="upcoming">Upcoming</option>
   </select>
+  <select id="status-filter">
+  <option value="all">All status</option>
+  <option value="todo">To do</option>
+  <option value="in_progress">In progress</option>
+  <option value="client_review">Client review</option>
+  <option value="blocked">Blocked</option>
+  <option value="done">Done</option>
+</select>
 </div>
+
 
     <table class="work-table">
       <thead>
