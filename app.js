@@ -71,11 +71,18 @@ document.getElementById("blocked-count").textContent =
   const priorityFilter = document.getElementById("priority-filter");
 const dueFilter = document.getElementById("due-filter");
  const statusFilter = document.getElementById("status-filter");
+ const ownerFilter = document.getElementById("owner-filter");
+
+ const owners = [...new Set(items.flatMap((item) => item.owners))];
+ ownerFilter.innerHTML += owners
+  .map((owner) => `<option value="${escapeHtml(owner)}">${escapeHtml(owner)}</option>`)
+  .join("");
 
 function applyFilters() {
   const selectedPriority = priorityFilter.value;
   const selectedDue = dueFilter.value;
   const selectedStatus = statusFilter.value;
+  const selectedOwner = ownerFilter.value;
  
 
   const filteredItems = items.filter((item) => {
@@ -90,7 +97,10 @@ function applyFilters() {
       (selectedDue === "upcoming" && item.due > getWeekEnd(today));
      const statusMatches =
   selectedStatus === "all" || item.status === selectedStatus;
-    return priorityMatches && dueMatches && statusMatches;
+  
+    const ownerMatches =
+  selectedOwner === "all" || item.owners.includes(selectedOwner);
+  return priorityMatches && dueMatches && statusMatches && ownerMatches;
   });
 
   document.getElementById("rows").innerHTML =
@@ -100,6 +110,7 @@ function applyFilters() {
 priorityFilter.addEventListener("change", applyFilters);
 dueFilter.addEventListener("change", applyFilters);
 statusFilter.addEventListener("change", applyFilters);
+ownerFilter.addEventListener("change", applyFilters);
 
 function getWeekEnd(today) {
   const date = new Date(today + "T00:00:00");
